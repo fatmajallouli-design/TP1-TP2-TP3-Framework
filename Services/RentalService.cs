@@ -29,9 +29,16 @@ namespace ASPCoreFirstApp.Services
             if (!customerExists)
                 return (false, "Client introuvable.");
 
-            // 2. Base catalogue : le film n'est plus disponible
             movie.IsAvailable = false;
-            await _catalog.SaveChangesAsync();
+            try
+            {
+                await _catalog.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return (false, "Ce film vient d'être loué par un autre client.");
+            }
+
 
             // 3. Base location : nouvelle ligne Rental
             try

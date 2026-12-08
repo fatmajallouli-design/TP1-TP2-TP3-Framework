@@ -15,6 +15,8 @@ namespace ASPCoreFirstApp.Models
 
         public Genre? Genre { get; set; }
 
+        [ConcurrencyCheck]
+
         public bool IsAvailable { get; set; } = true;
     }
 }
